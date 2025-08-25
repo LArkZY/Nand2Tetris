@@ -1,0 +1,33 @@
+package project7;
+
+import java.util.ArrayList;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+
+public class Parser {
+	private ArrayList<String> vm_code = new ArrayList<String>();
+	private String arg1;
+	private int arg2;
+	
+	public Parser(String path) throws IOException {
+		FileReader fr = new FileReader(path);
+		BufferedReader br = new BufferedReader(fr);
+		String line = null;
+		while ((line = br.readLine()) != null) {
+			String _line = line.trim();
+			if (_line.startsWith("//"))
+				continue;
+			else if ((_line != null) & (_line != "\n")) {
+				vm_code.add(_line);
+			}
+		}
+	}
+	
+	public static void main(String[] args) throws IOException{
+		Parser parser = new Parser("SimpleAdd.vm");
+		for (String s : parser.vm_code) {
+			System.out.println(s);
+		}
+	}
+}

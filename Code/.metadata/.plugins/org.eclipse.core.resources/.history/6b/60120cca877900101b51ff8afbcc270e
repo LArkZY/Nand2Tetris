@@ -1,0 +1,31 @@
+package project8;
+
+import java.io.IOException;
+import java.io.File;
+import java.util.ArrayList;
+import java.lang.RuntimeException;
+
+public class VMTranslator {
+	
+	
+	public static void main(String[] args) throws IOException{
+		File filePath = new File(args[0]);
+		File fileOut;
+		ArrayList<File> files = new ArrayList<>();
+		
+		if (args.length != 1)
+			throw new IllegelArgumentException("Inaccurate usage. Please enter in the following format:java VMTranslator (directory/filename)");
+		
+		
+		Parser parser = new Parser(filepath + ".vm");
+		CodeWriter cw = new CodeWriter(filepath + ".asm");
+		while (parser.hasMoreCommands()) {
+			parser.advance();
+			if (parser.getcommand().equals("pop") || parser.getcommand().equals("push"))
+				cw.writePushPop(parser.getcommand(), parser.getarg1(), parser.getarg2());
+			else
+				cw.writeArithmatic(parser.getcommand());
+		}
+		cw.save_file();
+	}
+}

@@ -1,0 +1,66 @@
+package project7;
+
+import java.util.ArrayList;
+import java.io.FileWriter;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.util.HashMap;
+
+public class CodeWriter {
+	private ArrayList<String> asm_code = new ArrayList<String>();
+	private String path;
+	private static HashMap<String, String> segments= new HashMap<String, String>();
+	private static HashMap<String, String> arith = new HashMap<String, String>();
+	
+	static {
+		segments.put("local", "LCL");
+		segments.put("argument", "ARG");
+		segments.put("this", "THIS");
+		segments.put("that", "THAT");
+		segments.put("temp", "R5");
+	}
+	
+	static {
+		arith.put("not", "!");
+		arith.put("neg", "-");
+		arith.put("add", "+");
+		arith.put("sub", "-");
+	}
+	
+	public CodeWriter(String path) {
+		this.path = path;
+	}
+	
+	public void writeArithmatic(String command) {
+		if (command.equals("not") || command.equals("neg"))
+			asm_code.add("@SP\nA=M-1\nM=" + arith.get(command) + "M\n");
+		else if (command.equals("add") || command.equals("sub"))
+			asm_code.add("@SP\nA=M-1\nD=M\nA=A-1\nM=M"+ arith.get(command) + "D");
+		
+	}
+	
+	public void writePushPop(String command, String segment, int index) {
+		
+	}
+	
+	public void save_file() throws IOException {
+		try {
+			FileWriter fw = new FileWriter(path);
+			BufferedWriter bw = new BufferedWriter(fw);
+			for (String s : asm_code) {
+				bw.write(s);
+			}
+			bw.close();
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public static void main(String[] args) throws IOException {
+		CodeWriter codewriter = new CodeWriter("SimpleAdd.asm");
+		codewriter.writeArithmatic("not");
+		codewriter.writeArithmatic("neg");
+		codewriter.writeArithmatic("add");
+		codewriter.save_file();
+	}
+}
